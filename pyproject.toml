@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "x-twitter-tools"
+version = "0.1.0"
+description = "Command-line tools for exporting data from the official X API"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "kaloca" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+
+[project.scripts]
+xtools = "x_twitter_tools.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
