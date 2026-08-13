@@ -44,33 +44,33 @@ over the value in `.env`.
 ## Fetch an account
 
 ```bash
-xtools fetch catboosted
+xtools fetch USERNAME
 ```
 
 The leading `@` is optional:
 
 ```bash
-xtools fetch @catboosted
+xtools fetch @USERNAME
 ```
 
-By default, posts are saved to `catboosted-posts.jsonl`. A neighboring
-`catboosted-posts.jsonl.state.json` checkpoint allows the same command to
+By default, posts are saved to `USERNAME-posts.jsonl`. A neighboring
+`USERNAME-posts.jsonl.state.json` checkpoint allows the same command to
 resume safely.
 
 Useful options:
 
 ```bash
 # Choose an output path
-xtools fetch catboosted --output data/catboosted.jsonl
+xtools fetch USERNAME --output data/USERNAME.jsonl
 
 # Test access and spending with ten posts
-xtools fetch catboosted --max-posts 10
+xtools fetch USERNAME --max-posts 10
 
 # Exclude replies and reposts
-xtools fetch catboosted --exclude-replies --exclude-reposts
+xtools fetch USERNAME --exclude-replies --exclude-reposts
 
 # Discard an existing export and begin again
-xtools fetch catboosted --restart
+xtools fetch USERNAME --restart
 ```
 
 Run `xtools fetch --help` for all options.

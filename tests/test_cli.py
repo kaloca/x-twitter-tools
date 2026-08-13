@@ -11,9 +11,9 @@ from x_twitter_tools import cli
 
 class CliTests(unittest.TestCase):
     def test_parser_accepts_fetch_username(self):
-        args = cli.parser().parse_args(["fetch", "@catboosted"])
+        args = cli.parser().parse_args(["fetch", "@USERNAME"])
         self.assertEqual(args.command, "fetch")
-        self.assertEqual(args.username, "@catboosted")
+        self.assertEqual(args.username, "@USERNAME")
 
     def test_dotenv_does_not_override_exported_value(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -48,7 +48,7 @@ class CliTests(unittest.TestCase):
             output = Path(directory) / "posts.jsonl"
             output.write_text('{"id":"100","created_at":"2024-02-09T00:00:00.000Z","text":"new"}\n')
             args = argparse.Namespace(
-                username="@catboosted",
+                username="@USERNAME",
                 output=output,
                 start_time=cli.ARCHIVE_START,
                 end_time=None,
